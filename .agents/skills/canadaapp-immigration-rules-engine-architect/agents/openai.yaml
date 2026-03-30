@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Rules Engine Architect"
+  short_description: "Design deterministic scoring logic modules"
+  default_prompt: "Use $canadaapp-immigration-rules-engine-architect to design deterministic, versioned rules engine contracts."

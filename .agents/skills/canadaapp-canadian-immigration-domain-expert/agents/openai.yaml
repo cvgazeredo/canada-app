@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Domain Expert"
+  short_description: "Define compliant detailed analysis scope"
+  default_prompt: "Use $canadaapp-canadian-immigration-domain-expert to define compliant detailed immigration analysis templates."

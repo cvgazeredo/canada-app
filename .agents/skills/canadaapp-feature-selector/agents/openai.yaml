@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Feature Selector"
+  short_description: "Select next feature as shippable slice"
+  default_prompt: "Use $canadaapp-feature-selector to pick the next Canada App feature and define a testable vertical slice."

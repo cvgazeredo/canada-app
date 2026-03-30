@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Orchestrator"
+  short_description: "Coordinate Canada App end-to-end delivery"
+  default_prompt: "Use $canadaapp-orchestrator to break this requirement into skill-level tasks with acceptance criteria."

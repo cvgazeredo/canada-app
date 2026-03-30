@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Prisma Architect"
+  short_description: "Model payment-linked analysis entities"
+  default_prompt: "Use $canadaapp-database-modeler-prisma-architect to design normalized Prisma schema for paid per-profile analyses."

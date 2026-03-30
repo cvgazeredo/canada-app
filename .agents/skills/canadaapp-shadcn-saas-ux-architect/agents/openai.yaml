@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp SaaS UX Architect"
+  short_description: "Design clear free vs paid UX flows"
+  default_prompt: "Use $canadaapp-shadcn-saas-ux-architect to design shadcn/ui dashboard and paid CTA interaction states."

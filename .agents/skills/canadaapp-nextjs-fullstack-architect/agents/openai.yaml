@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Next.js Architect"
+  short_description: "Implement secure paid analysis flow"
+  default_prompt: "Use $canadaapp-nextjs-fullstack-architect to design production-grade Next.js implementation for paid detailed analysis."

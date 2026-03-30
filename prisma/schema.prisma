@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CompetitivenessTier {
+  high
+  moderate
+  low
+}
+
+enum DetailedAnalysisPaymentStatus {
+  confirmed
+}
+
+model User {
+  id                     String                   @id @default(uuid())
+  email                  String                   @unique
+  passwordHash           String?                  @db.VarChar(255)
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+  profiles               Profile[]
+  detailedAnalysisPayments DetailedAnalysisPayment[]
+}
+
+model Profile {
+  id                     String                   @id @default(uuid())
+  userId                 String
+  user                   User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label                  String                   @db.VarChar(80)
+  inputSnapshot          Json
+  resultSnapshot         Json
+  snapshotHash           String                   @db.Char(64)
+  idempotencyKey         String                   @db.VarChar(120)
+  resultTotal            Int
+  competitivenessTier    CompetitivenessTier
+  rulesetVersion         String                   @db.VarChar(60)
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+  detailedAnalysisPayments DetailedAnalysisPayment[]
+
+  @@unique([userId, idempotencyKey], map: "profiles_user_idempotency_unique")
+  @@index([userId, updatedAt], map: "profiles_user_updated_index")
+}
+
+model DetailedAnalysisPayment {
+  id                      String                      @id @default(uuid())
+  userId                  String
+  user                    User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profileId               String
+  profile                 Profile                     @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  featureKey              String                      @db.VarChar(80)
+  status                  DetailedAnalysisPaymentStatus
+  profileSnapshotHash     String                      @db.Char(64)
+  stripeEventId           String                      @unique @db.VarChar(120)
+  stripeEventType         String                      @db.VarChar(120)
+  stripeCheckoutSessionId String                      @unique @db.VarChar(120)
+  stripePaymentIntentId   String?                     @db.VarChar(120)
+  amountTotal             Int
+  currency                String                      @db.VarChar(16)
+  paidAt                  DateTime
+  createdAt               DateTime                    @default(now())
+  updatedAt               DateTime                    @updatedAt
+
+  @@index([userId, profileId, createdAt], map: "detail_payments_user_profile_created_idx")
+  @@index([profileId, paidAt], map: "detail_payments_profile_paid_at_idx")
+}

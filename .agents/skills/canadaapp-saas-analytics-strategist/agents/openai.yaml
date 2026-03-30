@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Analytics Strategist"
+  short_description: "Define monetization event taxonomy and KPIs"
+  default_prompt: "Use $canadaapp-saas-analytics-strategist to define events, KPIs, and experiments for one-time purchase conversion."

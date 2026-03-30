@@ -1,0 +1,4 @@
+interface:
+  display_name: "CanadaApp Product Strategy"
+  short_description: "Position free vs paid product value"
+  default_prompt: "Use $canadaapp-product-strategy to define positioning, CTA strategy, and acceptance criteria for paid analysis."
